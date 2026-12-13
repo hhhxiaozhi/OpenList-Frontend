@@ -1,0 +1,63 @@
+name: Backend Android arm64 Build (hosted here)
+
+on:
+  workflow_dispatch:
+
+env:
+  BACKEND_REPO: hhhxiaozhi/OpenList
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout backend fork
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.BACKEND_REPO }}
+          ref: main
+          path: backend
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+
+      - name: Download frontend from edge release (this repo)
+        run: |
+          ASSETS_JSON=$(curl -fsSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github.v3+json" \
+            "https://api.github.com/repos/${{ github.repository }}/releases/tags/edge")
+          DIST_URL=$(echo "$ASSETS_JSON" | grep -oE '"browser_download_url": *"[^"]*openlist-frontend-dist-v[0-9][^"]*\.tar\.gz"' | head -n 1 | grep -oE 'https[^"]*\.tar\.gz')
+          if [ -z "$DIST_URL" ]; then
+            echo "ERROR: no frontend dist asset found in edge release"
+            exit 1
+          fi
+          echo "Frontend dist: $DIST_URL"
+          curl -fsSL "$DIST_URL" -o dist.tar.gz
+          cd backend
+          rm -rf public/dist && mkdir -p public/dist
+          tar -zxf ../dist.tar.gz -C public/dist
+          ls -la public/dist/
+
+      - name: Setup Android NDK
+        run: |
+          wget -q https://dl.google.com/android/repository/android-ndk-r26b-linux.zip
+          unzip -q android-ndk-r26b-linux.zip -d $HOME
+          rm android-ndk-r26b-linux.zip
+
+      - name: Build Android arm64
+        run: |
+          cd backend
+          mkdir -p build
+          export GOOS=android
+          export GOARCH=arm64
+          export CGO_ENABLED=1
+          export CC="$HOME/android-ndk-r26b/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
+          go build -o ./build/openlist-android-arm64 -tags=jsoniter .
+          $HOME/android-ndk-r26b/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip ./build/openlist-android-arm64
+          ls -lh ./build/openlist-android-arm64
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: openlist-android-arm64
+          path: backend/build/openlist-android-arm64
