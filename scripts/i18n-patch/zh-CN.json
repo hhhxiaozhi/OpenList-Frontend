@@ -136,11 +136,13 @@
         "samedir": "与媒体文件同目录"
       },
       "thumb_on_upload": "上传时生成缩略图",
-      "thumb_on_upload-tips": "上传图片/视频时同步生成 webp 缩略图并上传到同目录的 .thumbnails/（经同一挂载链路自动加密）；需配合 Chunk 驱动开启 thumbnail 选项使用",
+      "thumb_on_upload-tips": "上传图片/视频时同步生成缩略图并上传到同目录 .thumbnails/（经同一挂载链路自动加密）：图片为静态 webp，视频/GIF 为动画 webp；需配合 Chunk 驱动开启 thumbnail 使用",
       "thumb_max_size_mb": "缩略图最大文件大小（MB）",
       "thumb_max_size_mb-tips": "超过该大小（MB）的文件跳过缩略图生成（生成过程会在临时目录写入一份完整副本）",
       "thumb_convert_path": "ImageMagick 路径",
-      "thumb_convert_path-tips": "ImageMagick convert 命令路径（用于图片缩略图，支持 HEIC/JPG/PNG/GIF）；视频缩略图复用转码设置里的 ffmpeg 路径；Android 部署请填绝对路径"
+      "thumb_convert_path-tips": "ImageMagick convert 命令路径（图片缩略图与水印绘制，identify 需在同目录）；视频/GIF 缩略图复用转码设置里的 ffmpeg 路径",
+      "thumb_watermark": "视频缩略图水印",
+      "thumb_watermark-tips": "在视频/GIF 动画缩略图右下角叠加半透明“摄像机”图标（尺寸按高度的 10%，横竖屏观感一致）"
     },
     "tasks": {
       "seed_generate": "生成种子（哈希计算）",
