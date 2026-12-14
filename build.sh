@@ -154,6 +154,10 @@ build_project() {
     log_info "Running i18n build script to generate entry.ts..."
     node ./scripts/i18n.mjs
 
+    # Merge fork-specific translations (custom keys + upstream untranslated keys)
+    log_info "Applying custom i18n patches..."
+    node ./scripts/i18n-patch.mjs
+
     log_step "==== Building project ===="
     pnpm build
 }
