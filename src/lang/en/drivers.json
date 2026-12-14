@@ -872,6 +872,8 @@
     "password": "Password",
     "repair_file_info": "Repair file info",
     "repair_file_info-tips": "To use webdav, you need to enable it",
+    "probe_real_size": "Probe real size",
+    "probe_real_size-tips": "Resolve the direct link and probe the real file size when listing, so GetSize matches Link ContentLength and the strict chunk size check passes on first access (about 5 extra requests per file on the first list, cached afterwards; do not enable if rate-limit sensitive)",
     "root_folder_id": "Root folder id",
     "shareUrl": "ShareUrl",
     "shareUrl-tips": "used to get the sharing page",
