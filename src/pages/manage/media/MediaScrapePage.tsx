@@ -19,9 +19,6 @@ const SCRAPE_KEYS = [
   "media_thumbnail_mode",
   "media_thumbnail_path",
   "media_scrape_concurrency",
-  "thumb_on_upload",
-  "thumb_max_size_mb",
-  "thumb_convert_path",
 ]
 
 const MediaScrapePage = () => {
