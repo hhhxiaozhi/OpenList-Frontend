@@ -874,6 +874,8 @@
     "repair_file_info-tips": "To use webdav, you need to enable it",
     "probe_real_size": "Probe real size",
     "probe_real_size-tips": "Resolve the direct link and probe the real file size when listing, so GetSize matches Link ContentLength and the strict chunk size check passes on first access (about 5 extra requests per file on the first list, cached afterwards; do not enable if rate-limit sensitive)",
+    "request_interval_ms": "Request interval (ms)",
+    "request_interval_ms-tips": "Minimum interval between requests to lanzou in milliseconds, so that loading many files at once (e.g. a grid of thumbnails) is not treated as an attack. 0 = default 150. Raise it if you still get rate-limited; set 1 to nearly disable",
     "root_folder_id": "Root folder id",
     "shareUrl": "ShareUrl",
     "shareUrl-tips": "used to get the sharing page",
