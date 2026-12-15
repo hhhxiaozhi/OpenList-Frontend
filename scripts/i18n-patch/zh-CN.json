@@ -160,7 +160,9 @@
       "seed_auto_generate_policys": {
         "off": "关闭",
         "on": "开启"
-      }
+      },
+      "thumb_concurrency": "缩略图并发数",
+      "thumb_concurrency-tips": "同时最多处理这么多张缩略图，其余排队、先到先出，缩略图逐张显示而不是等很久后一起出现。1 = 逐张处理；0 = 不限制；改动立即生效"
     },
     "tasks": {
       "seed_generate": "生成种子（哈希计算）",
