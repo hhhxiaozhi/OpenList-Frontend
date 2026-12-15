@@ -41,6 +41,16 @@
         "no_hashes": "无哈希",
         "rapid_available_short": "可秒传",
         "rapid_unavailable_short": "不可秒传"
+      },
+      "upload": {
+        "method_multipart": "分片上传",
+        "method_direct": "HTTP 直传",
+        "method_stream": "流式上传",
+        "method_form": "表单上传",
+        "method_multipart_desc": "把文件切成小块上传，支持断点续传；超过 10MB 的文件会自动使用",
+        "method_direct_desc": "通过存储提供的直传链接上传，不经过服务器中转",
+        "method_stream_desc": "单个请求边收边传，数据在浏览器排队，推荐大多数存储使用",
+        "method_form_desc": "以网页表单方式上传，是无法使用流式传输时的兜底方案"
       }
     },
     "manage": {
