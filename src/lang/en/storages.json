@@ -31,6 +31,13 @@
       "use_proxy_url": "Use proxy URL",
       "native_proxy": "Native proxy"
     },
+    "seed_policy": "Seed policy",
+    "seed_policy-tips": "Override automatic transfer-seed generation for this storage",
+    "seed_policys": {
+      "inherit": "Inherit",
+      "on": "On",
+      "off": "Off"
+    },
     "order_by": "Order By",
     "order_bys": {
       "name": "Name",
