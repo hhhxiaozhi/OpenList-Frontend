@@ -141,8 +141,6 @@
   "thumb_max_size_mb-tips": "Files larger than this size (MB) skip thumbnail generation (a full copy is spooled to the temp dir during generation)",
   "thumb_convert_path": "ImageMagick path",
   "thumb_convert_path-tips": "Path to the ImageMagick convert command (image thumbnails and the watermark; identify is expected in the same directory); video/GIF thumbnails reuse the ffmpeg path from transcode settings",
-  "thumb_concurrency": "Thumbnail concurrency",
-  "thumb_concurrency-tips": "Max number of thumbnail requests processed at the same time; the rest queue up and are served first-come-first-served, so thumbnails appear one by one instead of all at once after a long wait. 1 = one at a time; 0 = no limit. Takes effect immediately",
   "thumb_watermark": "Video thumbnail watermark",
   "thumb_watermark-tips": "Overlay a semi-transparent camera icon at the bottom-right of animated (video/GIF) thumbnails, sized at 10% of the height",
   "media_tmdb_api_url": "TMDB API URL",
