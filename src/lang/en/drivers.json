@@ -204,7 +204,7 @@
       "stream": "Stream"
     },
     "upload_thread": "Upload thread",
-    "upload_thread-tips": "1\u003c=thread\u003c=32",
+    "upload_thread-tips": "1<=thread<=32",
     "user_finger": "User finger",
     "user_finger-tips": "Device fingerprint sent with login requests, generated and kept automatically when empty",
     "username": "Username",
@@ -1831,6 +1831,19 @@
     "WeiYun": "WeiYun",
     "WoPan": "WoPan",
     "YandexDisk": "YandexDisk",
-    "cloudflare_imgbed": "Cloudflare imgbed"
+    "cloudflare_imgbed": "Cloudflare imgbed",
+    "Hybrid": "Hybrid"
+  },
+  "Hybrid": {
+    "main_storage": "Main storage",
+    "main_storage-tips": "Mount path of the storage that holds the folder tree and the reference files, e.g. /guangya",
+    "routes": "Routes",
+    "routes-tips": "One rule per line: pattern=/mount/path. Patterns: an extension (.mp4), a category (image, video, gif) or default (fallback). Files are uploaded to the first matching storage and a tiny reference file is kept on the main storage; rename/move only touch the reference, data never moves",
+    "thumb_storage": "Thumbnail storage",
+    "thumb_storage-tips": "Where .thumbnails live; leave empty for the main storage. Put them on a fast storage so thumbnails appear instantly",
+    "ref_ext": "Reference suffix",
+    "ref_ext-tips": "Suffix of the reference files kept on the main storage, default .hyb",
+    "show_hidden": "Show hidden",
+    "show_hidden-tips": "Show files and folders starting with a dot"
   }
 }
