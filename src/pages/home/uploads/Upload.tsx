@@ -136,6 +136,35 @@ const Upload = () => {
 
   // All upload methods are available by default
   const uploaders = getUploads()
+  // 上传方式的显示名与说明走语言包（内部仍用英文 name 做逻辑判断）
+  const uploaderLabel = (name?: string) => {
+    switch (name) {
+      case "Multipart":
+        return t("home.upload.method_multipart")
+      case "HTTP Direct":
+        return t("home.upload.method_direct")
+      case "Stream":
+        return t("home.upload.method_stream")
+      case "Form":
+        return t("home.upload.method_form")
+      default:
+        return name ?? ""
+    }
+  }
+  const uploaderDesc = (name?: string) => {
+    switch (name) {
+      case "Multipart":
+        return t("home.upload.method_multipart_desc")
+      case "HTTP Direct":
+        return t("home.upload.method_direct_desc")
+      case "Stream":
+        return t("home.upload.method_stream_desc")
+      case "Form":
+        return t("home.upload.method_form_desc")
+      default:
+        return ""
+    }
+  }
   const [curUploader, setCurUploader] = createSignal(uploaders[0])
   // multipart sessions are synchronous pipelines with their own progress and
   // retry semantics; "add as task" does not apply to them
@@ -338,12 +367,15 @@ const Upload = () => {
                 }}
                 options={uploaders.map((uploader) => {
                   return {
-                    label: uploader.name,
+                    label: uploaderLabel(uploader.name),
                     value: uploader.name,
                   }
                 })}
               />
             </Box>
+            <Text fontSize="$sm" color="$neutral11" textAlign="center" px="$4">
+              {uploaderDesc(curUploader()?.name)}
+            </Text>
             <HStack spacing="$4">
               <VStack spacing="$2" alignItems="center">
                 <IconButton
