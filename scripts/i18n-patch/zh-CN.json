@@ -152,11 +152,28 @@
       "thumb_convert_path": "ImageMagick 路径",
       "thumb_convert_path-tips": "ImageMagick convert 命令路径（图片缩略图与水印绘制，identify 需在同目录）；视频/GIF 缩略图复用转码设置里的 ffmpeg 路径",
       "thumb_watermark": "视频缩略图水印",
-      "thumb_watermark-tips": "在视频/GIF 动画缩略图右下角叠加半透明“摄像机”图标（尺寸按高度的 10%，横竖屏观感一致）"
+      "thumb_watermark-tips": "在视频/GIF 动画缩略图右下角叠加半透明“摄像机”图标（尺寸按高度的 10%，横竖屏观感一致）",
+      "seed_auto_generate_policy": "自动生成传输种子",
+      "seed_auto_generate_policy-tips": "上传文件后自动生成传输种子（BT 种子），可用于秒传或备份",
+      "seed_auto_generate_policys": {
+        "off": "关闭",
+        "on": "开启"
+      }
     },
     "tasks": {
       "seed_generate": "生成种子（哈希计算）",
       "seed_save": "保存种子 / 秒传"
+    },
+    "storages": {
+      "common": {
+        "seed_policy": "传输种子策略",
+        "seed_policy-tips": "为此存储设置传输种子（BT 种子）的自动生成策略，默认跟随全局设置",
+        "seed_policys": {
+          "inherit": "跟随全局设置",
+          "on": "开启",
+          "off": "关闭"
+        }
+      }
     }
   }
 }
