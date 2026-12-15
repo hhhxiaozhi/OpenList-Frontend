@@ -318,7 +318,15 @@
     "clear_done": "Clear Done",
     "retry": "Retry",
     "sidecars": "Generate transfer seed sidecars",
-    "sidecars_hint": "Sidecars are disabled by default and generated after each upload completes."
+    "sidecars_hint": "Sidecars are disabled by default and generated after each upload completes.",
+    "method_multipart": "Multipart (chunked)",
+    "method_direct": "HTTP Direct",
+    "method_stream": "Stream",
+    "method_form": "Form",
+    "method_multipart_desc": "Splits the file into chunks with resume support; files larger than 10MB use this automatically",
+    "method_direct_desc": "Uploads straight to the storage's direct-upload link without relaying through the server",
+    "method_stream_desc": "Streams the file in a single request; the browser queues data at the storage's pace",
+    "method_form_desc": "Uploads via a classic form request; fallback for clients that cannot stream"
   },
   "local_settings": {
     "aria2_rpc_url": "Aria2 RPC URL",
