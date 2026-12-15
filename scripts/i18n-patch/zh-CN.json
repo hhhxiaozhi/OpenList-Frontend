@@ -6,7 +6,9 @@
     "drivers": {
       "Lanzou": {
         "probe_real_size": "探测真实大小",
-        "probe_real_size-tips": "列出文件时解析直链并探测真实大小，使 GetSize 与 Link 的 ContentLength 一致，让上层 Chunk 的严格大小校验首次访问即可通过（每个文件首次列目录约多 5 个请求，之后走缓存；对风控敏感时请勿开启）"
+        "probe_real_size-tips": "列出文件时解析直链并探测真实大小，使 GetSize 与 Link 的 ContentLength 一致，让上层 Chunk 的严格大小校验首次访问即可通过（每个文件首次列目录约多 5 个请求，之后走缓存；对风控敏感时请勿开启）",
+        "request_interval_ms": "请求间隔（毫秒）",
+        "request_interval_ms-tips": "发往蓝奏的两个请求之间的最小间隔，防止一次请求太多（比如一次加载一堆缩略图）被当成攻击而封 IP。0 = 默认 150；还是被限流就调大（如 300～500），嫌缩略图出现慢就调小（填 1 约等于不限流）"
       }
     },
     "home": {
