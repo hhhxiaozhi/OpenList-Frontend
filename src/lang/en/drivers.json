@@ -1844,6 +1844,8 @@
     "ref_ext": "Reference suffix",
     "ref_ext-tips": "Suffix of the reference files kept on the main storage, default .hyb",
     "show_hidden": "Show hidden",
-    "show_hidden-tips": "Show files and folders starting with a dot"
+    "show_hidden-tips": "Show files and folders starting with a dot",
+    "thumbnail": "Thumbnail",
+    "thumbnail-tips": "Generate thumbnails on upload (the global switch must also be on) and show them from the thumbnail storage"
   }
 }
