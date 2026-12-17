@@ -172,6 +172,8 @@
       "thumb_max_size_mb-tips": "超过该大小（MB）的文件跳过缩略图生成（生成过程会在临时目录写入一份完整副本）",
       "thumb_convert_path": "ImageMagick 路径",
       "thumb_convert_path-tips": "ImageMagick convert 命令路径（图片缩略图与水印绘制，identify 需在同目录）；视频/GIF 缩略图复用转码设置里的 ffmpeg 路径",
+      "thumb_hw_decoder": "视频硬解程序路径",
+      "thumb_hw_decoder-tips": "视频缩略图抽帧用的硬件解码程序路径（如 /root/amc_decode_dump）；留空=关闭，抽帧用 ffmpeg 软解。需要容器已挂载 binder 和解码库；失败时自动回退 ffmpeg 管线",
       "thumb_watermark": "视频缩略图水印",
       "thumb_watermark-tips": "在视频/GIF 动画缩略图右下角叠加半透明“摄像机”图标（尺寸按高度的 10%，横竖屏观感一致）",
       "seed_auto_generate_policy": "自动生成传输种子",
